@@ -9,9 +9,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
@@ -27,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.wordsonly.app.BuildConfig
 import com.wordsonly.core.AppTheme
 import com.wordsonly.core.GameSettings
 import com.wordsonly.core.Language
@@ -59,7 +64,7 @@ fun SettingsScreen(
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // UI Language
+            // UI Language (also syncs puzzle language so EN UI generates EN words and PL UI generates PL words)
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
                     text = strings.uiLanguage,
@@ -70,7 +75,11 @@ fun SettingsScreen(
                     for (lang in Language.entries) {
                         FilterChip(
                             selected = settings.uiLanguage == lang,
-                            onClick = { onUpdateSettings { it.copy(uiLanguage = lang) } },
+                            onClick = {
+                                onUpdateSettings {
+                                    it.copy(uiLanguage = lang, puzzleLanguage = lang)
+                                }
+                            },
                             label = { Text(strings.languageName(lang)) }
                         )
                     }
@@ -138,6 +147,54 @@ fun SettingsScreen(
                 checked = settings.keepScreenOn,
                 onCheckedChange = { checked -> onUpdateSettings { it.copy(keepScreenOn = checked) } }
             )
+
+            HorizontalDivider()
+
+            // About section
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
+                )
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Info,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                        Text(
+                            text = strings.aboutTitle,
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                    Text(
+                        text = "${strings.appTitle} • ${strings.aboutVersionLabel} ${BuildConfig.VERSION_NAME}",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Text(
+                        text = strings.aboutDescription,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Text(
+                        text = "${strings.aboutLicenseLabel}  •  ${strings.aboutAuthorLabel}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
         }
     }
 }

@@ -89,7 +89,7 @@ private fun WordsOnlyApp(viewModel: WordsViewModel = viewModel()) {
                             viewModel.startNewGame(
                                 difficulty = activeGame.board.difficulty,
                                 category = activeGame.board.category,
-                                language = activeGame.board.language
+                                language = settings.puzzleLanguage
                             )
                         },
                         onSubmitSelection = { start, end -> viewModel.submitSelection(start, end) }

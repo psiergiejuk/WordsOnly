@@ -51,6 +51,11 @@ data class AppStrings(
     val bestStreak: String,
     val resetStats: String,
     val noAdsBadge: String,
+    val aboutTitle: String,
+    val aboutVersionLabel: String,
+    val aboutDescription: String,
+    val aboutLicenseLabel: String,
+    val aboutAuthorLabel: String,
     val difficultyName: (Difficulty) -> String,
     val difficultyMeta: (Difficulty) -> String,
     val categoryName: (WordCategory) -> String,
@@ -114,6 +119,11 @@ fun stringsFor(language: Language): AppStrings = when (language) {
         bestStreak = "Najlepsza seria",
         resetStats = "Wyzeruj statystyki",
         noAdsBadge = "100% offline • Zero reklam",
+        aboutTitle = "O aplikacji",
+        aboutVersionLabel = "Wersja",
+        aboutDescription = "WordsOnly to darmowa aplikacja z wykreślankami słownymi — całkowicie bez reklam, bez śledzenia i bez dostępu do internetu. Plansze są generowane dynamicznie w locie w języku polskim i angielskim.",
+        aboutLicenseLabel = "Licencja: MIT",
+        aboutAuthorLabel = "Autor: Paweł Siergiejuk",
         difficultyName = {
             when (it) {
                 Difficulty.EASY -> "Łatwy"
@@ -205,6 +215,11 @@ fun stringsFor(language: Language): AppStrings = when (language) {
         bestStreak = "Best streak",
         resetStats = "Reset statistics",
         noAdsBadge = "100% offline • Zero ads",
+        aboutTitle = "About",
+        aboutVersionLabel = "Version",
+        aboutDescription = "WordsOnly is a free word search puzzle app — completely ad-free, zero tracking, and 100% offline. Puzzles are generated dynamically on the fly in Polish and English.",
+        aboutLicenseLabel = "License: MIT",
+        aboutAuthorLabel = "Author: Paweł Siergiejuk",
         difficultyName = {
             when (it) {
                 Difficulty.EASY -> "Easy"
